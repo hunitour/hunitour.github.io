@@ -41,180 +41,143 @@
     }
     a { color: inherit; text-decoration: none; }
 
-    /* Top Floating Pill Header (Keyescape style) */
-    .top-bar-wrap {
-      position: fixed;
-      top: 16px;
-      left: 0;
-      right: 0;
-      z-index: 80;
-      padding: 0 20px;
+    /* NoraTour-style Full-bleed Hero Slider */
+    .hero-wrap {
+      position: relative;
+      min-height: 600px;
+      height: 84vh;
+      max-height: 760px;
+      color: #fff;
+      overflow: hidden;
+      border-bottom-left-radius: 48px;
+      background: #102a38;
     }
-    .top-pill {
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center 28%;
+      opacity: 0;
+      transition: opacity 0.65s ease;
+    }
+    .hero-slide.active { opacity: 1; }
+
+    .nora-header {
+      position: relative;
+      z-index: 10;
       max-width: var(--max);
       margin: 0 auto;
-      background: #fff;
-      color: #111;
-      border-radius: 999px;
-      padding: 10px 22px;
+      padding: 16px 20px 10px;
+    }
+    .nora-utility {
+      display: flex;
+      justify-content: flex-end;
+      gap: 16px;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.92);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+      margin-bottom: 10px;
+    }
+    .nora-main {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      gap: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.35);
     }
-    .menu-btn {
-      border: none;
-      background: transparent;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 0.8px;
-      cursor: pointer;
-      color: #111;
-    }
-    .top-logo {
+    .nora-logo {
       display: flex;
       align-items: center;
       gap: 8px;
       font-family: 'Do Hyeon', sans-serif;
-      font-size: 18px;
-      color: #111;
+      font-size: 20px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
     }
-    .top-logo img {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: #111;
-      padding: 2px;
-    }
-
-    .sub-actions {
-      max-width: var(--max);
-      margin: 10px auto 0;
+    .nora-logo img { width: 34px; height: 34px; object-fit: contain; }
+    .nora-nav {
       display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      gap: 10px;
+      gap: 22px;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
     }
-    .icon-circle {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: #fff;
-      color: #111;
-      display: grid;
-      place-items: center;
-      font-size: 15px;
-      font-weight: 800;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-    }
-    .reserve-pill {
+    .nora-cta {
       background: #fff;
       color: #111;
       font-size: 13px;
       font-weight: 800;
-      padding: 8px 18px;
+      padding: 8px 16px;
       border-radius: 999px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      white-space: nowrap;
+    }
+    @media (max-width: 720px) {
+      .nora-nav { display: none; }
     }
 
-    /* Drawer Menu */
-    .drawer {
-      position: fixed;
-      inset: 0;
-      background: rgba(10, 10, 11, 0.96);
-      z-index: 120;
-      display: none;
-      place-items: center;
+    .hero-center {
+      position: relative;
+      z-index: 8;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 86px 20px 0;
       text-align: center;
     }
-    .drawer.open { display: grid; }
-    .drawer-close {
-      position: absolute;
-      top: 24px;
-      right: 28px;
-      background: transparent;
-      border: 1px solid rgba(255,255,255,0.25);
-      color: #fff;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      font-size: 18px;
-      cursor: pointer;
-    }
-    .drawer-nav {
-      display: flex;
-      flex-direction: column;
-      gap: 22px;
-      font-family: 'Do Hyeon', sans-serif;
-      font-size: clamp(26px, 5vw, 40px);
-    }
-    .drawer-nav a:hover { color: var(--lime); }
-
-    /* Full-bleed Scenic Hero */
-    .hero {
-      min-height: 92vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 130px 20px 70px;
-      position: relative;
-      text-align: center;
-      background: #0a0a0b url('assets/gobi.jpg') center 28%/cover no-repeat;
-    }
-
-    .hero-inner {
-      position: relative;
-      z-index: 3;
-      max-width: 720px;
-    }
-
-    .hero-word {
-      position: relative;
-      z-index: 3;
+    .hero-center h1 {
       margin: 0;
       font-family: 'Do Hyeon', sans-serif;
-      font-size: clamp(44px, 8.5vw, 84px);
-      letter-spacing: -1px;
-      color: #fff;
-      text-shadow: 0 8px 30px rgba(0, 0, 0, 0.65);
+      font-size: clamp(32px, 5.5vw, 54px);
+      font-weight: 400;
+      line-height: 1.18;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.52);
     }
-    .hero-underline {
-      position: relative;
-      z-index: 3;
-      width: min(320px, 65vw);
-      height: 6px;
-      margin: 4px auto 0;
-      background: linear-gradient(90deg, transparent, var(--lime), transparent);
-      border-radius: 999px;
+    .hero-center p {
+      margin: 12px auto 0;
+      max-width: 520px;
+      font-size: 15.5px;
+      font-weight: 600;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
     }
-    .hero-subline {
-      position: relative;
-      z-index: 3;
-      margin-top: 14px;
+    .hero-go {
+      display: inline-block;
+      margin-top: 18px;
       font-size: 15px;
-      font-weight: 700;
-      color: var(--sand);
+      font-weight: 800;
+      border-bottom: 1.5px solid #fff;
+      padding-bottom: 3px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
     }
 
-    .scroll-cue {
+    .hero-pill-bar {
       position: absolute;
-      bottom: 28px;
       left: 50%;
+      bottom: 26px;
       transform: translateX(-50%);
-      font-size: 11px;
-      letter-spacing: 2px;
-      color: var(--muted);
+      z-index: 12;
+      background: #fff;
+      color: #111;
+      border-radius: 999px;
+      display: flex;
+      padding: 4px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+      max-width: calc(100% - 28px);
+      overflow-x: auto;
     }
-    .scroll-cue span {
-      display: block;
-      font-size: 18px;
-      margin-top: 2px;
-      color: #fff;
+    .pill-tab {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: #666;
+      padding: 9px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .pill-tab.active {
+      background: #111;
+      color: var(--lime);
     }
 
     /* Section Base */
@@ -578,43 +541,46 @@
   </style>
 </head>
 <body>
-  <div class="top-bar-wrap">
-    <div class="top-pill">
-      <button class="menu-btn" onclick="document.getElementById('drawer').classList.add('open')">
-        <span>☰</span>
-        <span>MENU</span>
-      </button>
-      <a href="#" class="top-logo">
-        <img src="assets/logo-transparent.png" alt="후니투어 로고" />
-        <span>HUNI TOUR</span>
-      </a>
-    </div>
-    <div class="sub-actions">
-      <a href="https://www.instagram.com/hunitour/" class="icon-circle" title="인스타그램">IG</a>
-      <a href="http://pf.kakao.com/_mpxhxnn" class="icon-circle" title="카카오톡">💬</a>
-      <a href="https://bit.ly/3VPbV9J" class="reserve-pill">동행 매칭 신청</a>
-    </div>
-  </div>
+  <section class="hero-wrap">
+    <div class="hero-slide active" style="background-image:url('assets/gobi.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('assets/khuvsgul.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('assets/terelj.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('assets/nightsky.jpg')"></div>
 
-  <div class="drawer" id="drawer" onclick="if(event.target===this) this.classList.remove('open')">
-    <button class="drawer-close" onclick="document.getElementById('drawer').classList.remove('open')">✕</button>
-    <nav class="drawer-nav" onclick="document.getElementById('drawer').classList.remove('open')">
-      <a href="#about">후니투어 소개</a>
-      <a href="#why">왜 후니투어?</a>
-      <a href="#courses">투어 코스 &amp; 가격표</a>
-      <a href="#process">진행 절차 &amp; 무료 혜택</a>
-      <a href="https://bit.ly/3VPbV9J">6~8인 동행 매칭 신청</a>
-      <a href="http://pf.kakao.com/_mpxhxnn">카카오톡 1:1 상담</a>
-    </nav>
-  </div>
+    <header class="nora-header">
+      <div class="nora-utility">
+        <a href="#why">왜 후니투어?</a>
+        <a href="#process">진행절차</a>
+        <a href="https://www.instagram.com/hunitour/">인스타그램</a>
+        <a href="http://pf.kakao.com/_mpxhxnn">카톡상담</a>
+      </div>
+      <div class="nora-main">
+        <a href="#" class="nora-logo">
+          <img src="assets/logo-transparent.png" alt="후니투어 로고" />
+          <span>HUNI TOUR</span>
+        </a>
+        <nav class="nora-nav">
+          <a href="#courses" onclick="filterBy('gobi', document.querySelectorAll('.ftab')[1])">고비사막</a>
+          <a href="#courses" onclick="filterBy('khuvsgul', document.querySelectorAll('.ftab')[2])">홉스골</a>
+          <a href="#courses" onclick="filterBy('central', document.querySelectorAll('.ftab')[3])">중부</a>
+          <a href="#courses" onclick="filterBy('winter', document.querySelectorAll('.ftab')[4])">겨울</a>
+        </nav>
+        <a href="https://bit.ly/3VPbV9J" class="nora-cta">동행 매칭</a>
+      </div>
+    </header>
 
-  <section class="hero">
-    <div class="hero-inner">
-      <h1 class="hero-word">it's huni!</h1>
-      <div class="hero-underline"></div>
-      <div class="hero-subline">내 취향대로, 나만의 몽골 🇲🇳</div>
+    <div class="hero-center">
+      <h1 id="heroTitle">내 취향대로, 나만의 몽골</h1>
+      <p id="heroDesc">그냥 가는 여행 말고, 나에게 맞는 몽골 여행을 시작해보세요.</p>
+      <a id="heroGo" href="#courses" class="hero-go">바로가기 &gt;</a>
     </div>
-    <a href="#about" class="scroll-cue" style="z-index:3">SCROLL DOWN<span>↓</span></a>
+
+    <div class="hero-pill-bar">
+      <button class="pill-tab active" data-slide="0">고비사막</button>
+      <button class="pill-tab" data-slide="1">홉스골</button>
+      <button class="pill-tab" data-slide="2">중부·테를지</button>
+      <button class="pill-tab" data-slide="3">동행매칭</button>
+    </div>
   </section>
 
   <section class="sec sec-border manifesto" id="about">
@@ -776,6 +742,25 @@
   </div>
 
   <script>
+    const SLIDES = [
+      { title: "내 취향대로, 나만의 몽골", desc: "그냥 가는 여행 말고, 나에게 맞는 몽골 여행을 시작해보세요.", link: "#courses" },
+      { title: "몽골의 푸른 진주, 홉스골", desc: "바다 같은 호수와 승마·보트 투어로 만나는 북부 대자연", link: "#courses" },
+      { title: "연차 하루면 충분한 몽골", desc: "미니사막과 테를지 초원을 2박 3일로 알차게 즐기는 코스", link: "#courses" },
+      { title: "혼자여도 OK, 6~8인 동행매칭", desc: "비슷한 성향의 2030 동행과 함께 더 합리적으로 떠나요", link: "https://bit.ly/3VPbV9J" }
+    ];
+    const slideEls = document.querySelectorAll('.hero-slide');
+    const pillEls = document.querySelectorAll('.pill-tab');
+    pillEls.forEach(p => {
+      p.addEventListener('click', () => {
+        const i = Number(p.dataset.slide);
+        slideEls.forEach((s, idx) => s.classList.toggle('active', idx === i));
+        pillEls.forEach((b, idx) => b.classList.toggle('active', idx === i));
+        document.getElementById('heroTitle').textContent = SLIDES[i].title;
+        document.getElementById('heroDesc').textContent = SLIDES[i].desc;
+        document.getElementById('heroGo').href = SLIDES[i].link;
+      });
+    });
+
     const WORDS = ["나만의 몽골", "인생샷 여행", "진짜 오프로드", "특별한 밤하늘"];
     let wi = 0;
     setInterval(() => {
