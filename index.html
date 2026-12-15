@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>후니투어 HUNI TOUR | 내 취향대로, 나만의 몽골</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --sand: #f4eed8;
+      --sand-soft: #faf7ed;
+      --charcoal: #181a1b;
+      --blue: #1b6a94;
+      --blue-dark: #114b6a;
+      --gold: #d4a446;
+      --lime: #a7f34e;
+      --muted: #66645e;
+      --line: #e9e6dc;
+      --max: 1140px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--charcoal);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* Hero + Transparent Header (NoraTour style) */
+    .hero-wrap {
+      position: relative;
+      min-height: 600px;
+      height: 82vh;
+      max-height: 760px;
+      color: #fff;
+      overflow: hidden;
+      border-bottom-left-radius: 48px;
+      background: #102a38;
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 0.7s ease;
+    }
+    .hero-slide.active { opacity: 1; }
+    .hero-slide::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(12, 22, 28, 0.58) 0%, rgba(12, 22, 28, 0.28) 45%, rgba(12, 22, 28, 0.72) 100%);
+    }
+
+    .top-header {
+      position: relative;
+      z-index: 10;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 16px 20px 10px;
+    }
+
+    .top-utility {
+      display: flex;
+      justify-content: flex-end;
+      gap: 18px;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 10px;
+    }
+    .top-utility a:hover { color: var(--lime); }
+
+    .top-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .logo-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-lockup img.emblem { height: 38px; width: 38px; object-fit: contain; }
+    .logo-lockup img.wordmark { height: 22px; width: auto; object-fit: contain; }
+
+    .search-pill {
+      flex: 1;
+      max-width: 340px;
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: 7px 14px;
+    }
+    .search-pill input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #fff;
+      font-family: inherit;
+      font-size: 13.5px;
+    }
+    .search-pill input::placeholder { color: rgba(255, 255, 255, 0.8); }
+
+    .main-nav {
+      display: flex;
+      gap: 24px;
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+    .main-nav a:hover { color: var(--lime); }
+
+    @media (max-width: 820px) {
+      .search-pill { display: none; }
+      .main-nav { gap: 14px; font-size: 13px; }
+    }
+    @media (max-width: 560px) {
+      .main-nav { display: none; }
+    }
+
+    .hero-center {
+      position: relative;
+      z-index: 8;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 64px 20px 0;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .hero-center h1 {
+      margin: 0;
+      font-family: 'Do Hyeon', sans-serif;
+      font-size: clamp(32px, 5.5vw, 54px);
+      font-weight: 400;
+      line-height: 1.15;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-center p {
+      margin: 12px auto 0;
+      max-width: 520px;
+      font-size: 15.5px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .hero-link {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: var(--lime);
+      color: var(--charcoal);
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    /* NoraTour-style bottom floating slide selector */
+    .hero-pill-bar {
+      position: absolute;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%);
+      z-index: 12;
+      background: #fff;
+      color: var(--charcoal);
+      border-radius: 999px;
+      display: flex;
+      padding: 4px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+      max-width: calc(100% - 32px);
+      overflow-x: auto;
+    }
+
+    .pill-tab {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 10px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      position: relative;
+    }
+    .pill-tab.active {
+      background: var(--charcoal);
+      color: var(--lime);
+    }
+
+    /* Section base */
+    .container {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 58px 20px;
+    }
+
+    .sec-title-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .sec-title-row h2 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 800;
+    }
+    .sec-title-row span {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Circular Region Quick Links (NoraTour style) */
+    .region-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 16px;
+      text-align: center;
+    }
+    @media (max-width: 760px) {
+      .region-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .region-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .region-thumb {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--sand-soft);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+      transition: transform 0.2s ease;
+    }
+    .region-item:hover .region-thumb { transform: translateY(-4px); }
+    .region-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .region-item strong { font-size: 14px; }
+
+    /* Kakao Banner */
+    .kakao-strip {
+      background: #fee500;
+      border-radius: 18px;
+      padding: 20px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 52px;
+    }
+    .kakao-strip h3 { margin: 0 0 4px; font-size: 19px; }
+    .kakao-strip p { margin: 0; font-size: 14px; color: #3c2f00; }
+    .kakao-btn {
+      background: #181a1b;
+      color: #fee500;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+
+    /* Course Tabs + Cards */
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .ftab {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--charcoal);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .ftab.active {
+      background: var(--charcoal);
+      color: var(--lime);
+      border-color: var(--charcoal);
+    }
+
+    .tour-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .tour-card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .tour-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.08);
+    }
+
+    .tour-img {
+      height: 190px;
+      overflow: hidden;
+      position: relative;
+    }
+    .tour-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .tour-season {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(24, 26, 27, 0.85);
+      color: var(--lime);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .tour-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .tour-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .tour-tags span {
+      background: var(--sand-soft);
+      border: 1px solid var(--line);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .tour-body h3 {
+      margin: 0;
+      font-size: 16.5px;
+      line-height: 1.35;
+    }
+    .tour-route {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 0;
+      flex: 1;
+    }
+    .tour-price {
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .tour-price strong {
+      font-size: 18px;
+      color: var(--charcoal);
+    }
+
+    /* Why + Guide + Perks */
+    .sand-band { background: var(--sand); }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    .why-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 22px;
+      border: 1px solid var(--line);
+    }
+    .why-card h3 { margin: 8px 0 6px; font-size: 17px; }
+    .why-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+    .perk-band {
+      background: linear-gradient(135deg, var(--blue-dark), var(--blue));
+      color: #fff;
+    }
+    .perk-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .perk {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .perk span { display: block; font-size: 22px; margin-bottom: 6px; }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      place-items: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-bg.open { display: grid; }
+    .modal-box {
+      background: #fff;
+      border-radius: 20px;
+      max-width: 520px;
+      width: 100%;
+      padding: 24px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .modal-head h3 { margin: 0; font-size: 20px; }
+    .modal-close {
+      border: none;
+      background: var(--sand-soft);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    table.ptable {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 12px;
+    }
+    table.ptable th, table.ptable td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--line);
+      text-align: right;
+    }
+    table.ptable th:first-child, table.ptable td:first-child { text-align: left; }
+    table.ptable th { background: var(--sand-soft); }
+
+    /* Floating Kakao */
+    .float-kakao {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 60;
+      background: #fee500;
+      color: #181a1b;
+      font-weight: 800;
+      font-size: 13.5px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    footer {
+      background: var(--charcoal);
+      color: rgba(255, 255, 255, 0.78);
+      padding: 42px 20px;
+      font-size: 13px;
+    }
+    .footer-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      color: #fff;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <section class="hero-wrap">
+    <div class="hero-slide active" style="background-image:url('assets/gobi.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('assets/khuvsgul.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('assets/terelj.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('assets/nightsky.jpg')"></div>
+
+    <header class="top-header">
+      <div class="top-utility">
+        <a href="#why">왜 후니투어?</a>
+        <a href="#perks">무료 혜택</a>
+        <a href="https://bit.ly/3VPbV9J">동행 매칭</a>
+        <a href="http://pf.kakao.com/_mpxhxnn">카톡 상담</a>
+      </div>
+      <div class="top-main">
+        <a href="#" class="logo-lockup">
+          <img src="assets/logo-transparent.png" alt="후니투어 로고" class="emblem" />
+          <img src="assets/logo-text.png" alt="HUNI TOUR" class="wordmark" />
+        </a>
+        <div class="search-pill">
+          <input id="searchInput" type="search" placeholder="고비사막, 홉스골, 미니사막 검색..." />
+        </div>
+        <nav class="main-nav">
+          <a href="#courses" onclick="filterBy('gobi')">고비사막</a>
+          <a href="#courses" onclick="filterBy('khuvsgul')">홉스골</a>
+          <a href="#courses" onclick="filterBy('central')">중부</a>
+          <a href="#courses" onclick="filterBy('winter')">겨울</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="hero-center">
+      <div class="hero-badge">🇲🇳 몽골 현지 정식 등록 여행사</div>
+      <h1 id="heroTitle">내 취향대로, 나만의 몽골</h1>
+      <p id="heroDesc">그냥 가는 여행 말고, 나에게 맞는 여행. 후니투어가 현지 감성과 한국인 니즈를 완벽하게 조율합니다.</p>
+      <a id="heroCta" href="#courses" class="hero-link">대표 코스 보러가기 &gt;</a>
+    </div>
+
+    <div class="hero-pill-bar">
+      <button class="pill-tab active" data-slide="0">고비사막</button>
+      <button class="pill-tab" data-slide="1">홉스골</button>
+      <button class="pill-tab" data-slide="2">중부·테를지</button>
+      <button class="pill-tab" data-slide="3">동행매칭</button>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="sec-title-row">
+      <h2>후니투어 몽골 지역 🇲🇳</h2>
+      <span>원하시는 코스를 눌러 바로 확인해 보세요</span>
+    </div>
+    <div class="region-grid">
+      <div class="region-item" onclick="goFilter('gobi')">
+        <div class="region-thumb"><img src="assets/gobi.jpg" alt="고비 코스" /></div>
+        <strong>고비 코스</strong>
+      </div>
+      <div class="region-item" onclick="goFilter('khuvsgul')">
+        <div class="region-thumb"><img src="assets/khuvsgul.jpg" alt="홉스골 코스" /></div>
+        <strong>홉스골 코스</strong>
+      </div>
+      <div class="region-item" onclick="goFilter('central')">
+        <div class="region-thumb"><img src="assets/terelj.jpg" alt="중부 코스" /></div>
+        <strong>중부 코스</strong>
+      </div>
+      <div class="region-item" onclick="goFilter('winter')">
+        <div class="region-thumb"><img src="assets/nightsky.jpg" alt="겨울 몽골" /></div>
+        <strong>겨울 몽골</strong>
+      </div>
+      <a class="region-item" href="https://bit.ly/3VPbV9J">
+        <div class="region-thumb"><img src="assets/nightsky.jpg" alt="동행 매칭" /></div>
+        <strong>동행 매칭 🤝</strong>
+      </a>
+      <a class="region-item" href="http://pf.kakao.com/_mpxhxnn">
+        <div class="region-thumb"><img src="assets/gobi.jpg" alt="투어 상담" /></div>
+        <strong>1:1 카톡상담</strong>
+      </a>
+    </div>
+  </section>
+
+  <section class="container" style="padding-top:0">
+    <div class="kakao-strip">
+      <div>
+        <h3>💬 몽골 여행, 일정·항공편·견적이 고민되시나요?</h3>
+        <p>대표 가이드 후니 &amp; 전담 상담사가 여행 성향에 딱 맞게 1:1 무료 맞춤 견적을 보내드립니다.</p>
+      </div>
+      <a href="http://pf.kakao.com/_mpxhxnn" class="kakao-btn">카카오톡 채널 무료 상담</a>
+    </div>
+
+    <div class="sec-title-row" id="courses">
+      <h2>인기 투어 코스</h2>
+      <span>카드를 누르면 2~8인 인원별 상세 요금을 볼 수 있어요</span>
+    </div>
+
+    <div class="filter-tabs">
+      <button class="ftab active" data-cat="all" onclick="filterBy('all')">전체</button>
+      <button class="ftab" data-cat="gobi" onclick="filterBy('gobi')">고비 코스</button>
+      <button class="ftab" data-cat="khuvsgul" onclick="filterBy('khuvsgul')">홉스골 코스</button>
+      <button class="ftab" data-cat="central" onclick="filterBy('central')">중부 코스</button>
+      <button class="ftab" data-cat="winter" onclick="filterBy('winter')">겨울 코스</button>
+    </div>
+
+    <div class="tour-grid" id="tourGrid"></div>
+  </section>
+
+  <section class="sand-band" id="why">
+    <div class="container">
+      <div class="sec-title-row">
+        <h2>내 여행이 특별해지는 이유</h2>
+        <span>대표 가이드 ‘후니’ &amp; 10년+ 베테랑 현지 기사님</span>
+      </div>
+      <div class="why-grid">
+        <article class="why-card">
+          <div>🎯</div>
+          <h3>여행 성향 맞춤 설계</h3>
+          <p>사전 설문으로 취향과 체력을 먼저 파악해 나에게 맞는 일정과 숙소를 큐레이션합니다.</p>
+        </article>
+        <article class="why-card">
+          <div>🚐</div>
+          <h3>10년+ 베테랑 드라이버</h3>
+          <p>내비 없이도 최적 루트를 찾는 오프로드 달인 기사님이 안전하고 편안하게 모십니다.</p>
+        </article>
+        <article class="why-card">
+          <div>📸</div>
+          <h3>포토 가이드 &amp; 드론 촬영</h3>
+          <p>인생샷 스팟과 앵글 코칭, 선착순 무료 드론 촬영까지 추억을 작품으로 남겨 드립니다.</p>
+        </article>
+        <article class="why-card">
+          <div>🗣️</div>
+          <h3>한국어 완벽 구사 가이드</h3>
+          <p>한국 방송 출연 경력의 대표 가이드 후니 팀이 몽골의 자연과 문화를 재미있게 들려드립니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="perk-band" id="perks">
+    <div class="container">
+      <div class="sec-title-row">
+        <h2>후니투어 무료 제공 서비스 8종</h2>
+        <span style="color:rgba(255,255,255,0.8)">별도 준비 없이 몸만 가볍게 오세요</span>
+      </div>
+      <div class="perk-grid">
+        <div class="perk"><span>🚐</span>투어 기간 내 공항 픽업·픽드랍</div>
+        <div class="perk"><span>🏕️</span>캠프 &amp; 침낭 1인 1개 대여</div>
+        <div class="perk"><span>📶</span>몽골 현지 유심 제공</div>
+        <div class="perk"><span>💊</span>상비약 구비</div>
+        <div class="perk"><span>💧</span>매일 생수 무제한 제공</div>
+        <div class="perk"><span>🔋</span>대용량 보조배터리 지원</div>
+        <div class="perk"><span>🔌</span>멀티탭 무료 대여</div>
+        <div class="perk"><span>♨️</span>일정 전 사우나 이용</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong style="color:#fff;font-size:15px">후니투어 HUNI TOUR MONGOLIA</strong>
+        <p style="margin:8px 0 0">몽골 현지 정식 등록 여행사 · 내 취향대로, 나만의 몽골</p>
+      </div>
+      <div class="footer-links">
+        <a href="http://pf.kakao.com/_mpxhxnn">카카오톡 채널</a>
+        <a href="https://www.instagram.com/hunitour/">인스타그램 @hunitour</a>
+        <a href="https://bit.ly/3VPbV9J">2030 동행 매칭 신청</a>
+      </div>
+    </div>
+  </footer>
+
+  <a href="http://pf.kakao.com/_mpxhxnn" class="float-kakao">💬 카톡 상담</a>
+
+  <div class="modal-bg" id="modalBg" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="mTitle">코스 상세</h3>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <p id="mRoute" style="margin:0;color:var(--muted);font-size:13.5px"></p>
+      <table class="ptable" id="mTable"></table>
+      <p style="font-size:12.5px;color:var(--muted);margin:12px 0 16px">
+        * 후기 페이백(블로그+릴스) 참여 시 인당 3만 원 할인 적용 기준입니다.
+      </p>
+      <a href="http://pf.kakao.com/_mpxhxnn" class="kakao-btn" style="display:block;text-align:center">카카오톡으로 이 코스 견적 받기</a>
+    </div>
+  </div>
+
+  <script>
+    const SLIDES = [
+      { title: "내 취향대로, 나만의 몽골", desc: "끝없는 홍고린엘스 모래언덕과 쏟아지는 은하수, 고비사막 시그니처 투어", cta: "고비사막 코스 보기 >", cat: "gobi" },
+      { title: "몽골의 푸른 진주, 홉스골", desc: "바다 같은 홉스골 호수와 승마·보트 투어로 만나는 북부 대자연", cta: "홉스골 코스 보기 >", cat: "khuvsgul" },
+      { title: "연차 하루면 충분한 몽골", desc: "미니사막과 테를지 초원을 2박 3일로 알차게 즐기는 직장인 추천 코스", cta: "중부 코스 보기 >", cat: "central" },
+      { title: "혼자여도 괜찮은 6~8인 동행매칭", desc: "비슷한 여행 성향의 2030 동행과 함께 더 합리적으로 떠나요", cta: "동행 매칭 신청하기 >", link: "https://bit.ly/3VPbV9J" }
+    ];
+
+    const TOURS = [
+      {
+        cat: "gobi", season: "여름 4~10월", img: "assets/gobi.jpg",
+        tags: ["고비사막", "시그니처", "6박 7일"],
+        title: "[고비사막/6박 7일] 차강소브라가 · 욜링암 · 홍고린엘스 · 바양작 · 테를지",
+        route: "차강소브라가 → 욜링암 → 홍고린엘스 → 바양작 → 바가가즈링촐로 → 테를지",
+        price: "1,120,000원~",
+        table: [["2인", "215만원", "212만원"], ["3인", "173만원", "170만원"], ["4인", "147만원", "144만원"], ["5인", "129만원", "126만원"], ["6~8인", "115만원", "112만원"]]
+      },
+      {
+        cat: "gobi", season: "여름 4~10월", img: "assets/gobi.jpg",
+        tags: ["고비사막", "핵심압축", "4박 5일"],
+        title: "[고비사막/4박 5일] 욜링암 · 홍고린엘스 · 바양작 · 차강소브라가 · 테를지",
+        route: "욜링암 → 홍고린엘스(고비사막) → 바양작 → 차강소브라가 → 테를지",
+        price: "900,000원~",
+        table: [["2인", "193만원", "190만원"], ["3인", "143만원", "140만원"], ["4인", "123만원", "120만원"], ["5인", "103만원", "100만원"], ["6~8인", "93만원", "90만원"]]
+      },
+      {
+        cat: "khuvsgul", season: "여름 4~10월", img: "assets/khuvsgul.jpg",
+        tags: ["홉스골", "대자연", "6박 7일"],
+        title: "[홉스골/6박 7일] 엘승타사르하이 · 볼간 · 홉스골(2박) · 에르데네트 · 테를지",
+        route: "엘승타사르하이 → 볼간마을 → 홉스골 → 에르데네트 → 테를지",
+        price: "1,120,000원~",
+        table: [["2인", "253만원", "250만원"], ["3인", "184만원", "181만원"], ["4인", "148만원", "145만원"], ["5인", "129만원", "126만원"], ["6~8인", "115만원", "112만원"]]
+      },
+      {
+        cat: "central", season: "여름 4~10월", img: "assets/terelj.jpg",
+        tags: ["중부몽골", "직장인추천", "2박 3일"],
+        title: "[중부·미니사막/2박 3일] 엘승타사르하이 미니사막 · 테를지 국립공원",
+        route: "엘승타사르하이(미니사막) → 테를지 국립공원 → 울란바토르 시내",
+        price: "550,000원~",
+        table: [["2인", "118만원", "115만원"], ["3인", "85만원", "82만원"], ["4인", "68만원", "65만원"], ["5인", "65만원", "62만원"], ["6~8인", "58만원", "55만원"]]
+      },
+      {
+        cat: "winter", season: "겨울 11~3월", img: "assets/nightsky.jpg",
+        tags: ["겨울몽골", "설원", "4박 5일"],
+        title: "[겨울 중부/4박 5일] 설원 미니사막 · 어기호수 · 쳉헤르 온천 · 테를지",
+        route: "미니사막 → 어기호수 → 쳉헤르 노천온천 → 테를지",
+        price: "840,000원~",
+        table: [["2인", "153만원", "150만원"], ["4인", "108만원", "105만원"], ["6인", "95만원", "92만원"], ["8인", "87만원", "84만원"]]
+      }
+    ];
+
+    // Hero slider
+    const slideEls = document.querySelectorAll('.hero-slide');
+    const pillEls = document.querySelectorAll('.pill-tab');
+    function showSlide(i) {
+      slideEls.forEach((s, idx) => s.classList.toggle('active', idx === i));
+      pillEls.forEach((p, idx) => p.classList.toggle('active', idx === i));
+      const d = SLIDES[i];
+      document.getElementById('heroTitle').textContent = d.title;
+      document.getElementById('heroDesc').textContent = d.desc;
+      const cta = document.getElementById('heroCta');
+      cta.textContent = d.cta;
+      if (d.link) {
+        cta.href = d.link;
+        cta.onclick = null;
+      } else {
+        cta.href = "#courses";
+        cta.onclick = () => filterBy(d.cat);
+      }
+    }
+    pillEls.forEach(p => p.addEventListener('click', () => showSlide(Number(p.dataset.slide))));
+
+    // Render tours
+    let currentCat = 'all';
+    function renderTours(cat, q = '') {
+      const grid = document.getElementById('tourGrid');
+      const list = TOURS.filter(t => {
+        const matchCat = cat === 'all' || t.cat === cat;
+        const matchQ = !q || (t.title + t.route).toLowerCase().includes(q.toLowerCase());
+        return matchCat && matchQ;
+      });
+      grid.innerHTML = list.map((t, idx) => `
+        <article class="tour-card" onclick="openModal(${TOURS.indexOf(t)})">
+          <div class="tour-img">
+            <img src="${t.img}" alt="${t.title}" />
+            <span class="tour-season">${t.season}</span>
+          </div>
+          <div class="tour-body">
+            <div class="tour-tags">${t.tags.map(g => `<span>${g}</span>`).join('')}</div>
+            <h3>${t.title}</h3>
+            <p class="tour-route">${t.route}</p>
+            <div class="tour-price">
+              <span>최저가 (페이백 기준)</span>
+              <strong>${t.price}</strong>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function filterBy(cat) {
+      currentCat = cat;
+      document.querySelectorAll('.ftab').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
+      renderTours(cat, document.getElementById('searchInput').value);
+    }
+
+    function goFilter(cat) {
+      filterBy(cat);
+      document.getElementById('courses').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    document.getElementById('searchInput').addEventListener('input', e => renderTours(currentCat, e.target.value));
+
+    function openModal(idx) {
+      const t = TOURS[idx];
+      document.getElementById('mTitle').textContent = t.title;
+      document.getElementById('mRoute').textContent = '루트: ' + t.route;
+      document.getElementById('mTable').innerHTML =
+        '<tr><th>인원</th><th>1인 정상가</th><th>페이백 적용가</th></tr>' +
+        t.table.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td><strong>${r[2]}</strong></td></tr>`).join('');
+      document.getElementById('modalBg').classList.add('open');
+    }
+    function closeModal() {
+      document.getElementById('modalBg').classList.remove('open');
+    }
+
+    renderTours('all');
+  </script>
+</body>
+</html>
