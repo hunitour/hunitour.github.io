@@ -513,11 +513,45 @@
       color: #fff;
       border: 1px solid var(--line);
       border-radius: 20px;
-      max-width: 520px;
+      max-width: 760px;
       width: 100%;
-      padding: 24px;
-      max-height: 85vh;
+      padding: 22px;
+      max-height: 90vh;
       overflow-y: auto;
+    }
+    .modal-tabs {
+      display: flex;
+      gap: 8px;
+      margin: 12px 0 14px;
+    }
+    .mtab {
+      flex: 1;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .mtab.active {
+      background: var(--lime);
+      color: #111;
+      border-color: var(--lime);
+    }
+    .detail-stack {
+      display: flex;
+      flex-direction: column;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0a0a0b;
+    }
+    .detail-stack img {
+      width: 100%;
+      height: auto;
+      display: block;
     }
     .modal-head {
       display: flex;
@@ -756,11 +790,18 @@
         <button class="modal-close" onclick="closeModal()">✕</button>
       </div>
       <p id="mRoute" style="margin:0;color:var(--muted);font-size:13.5px"></p>
-      <table class="ptable" id="mTable"></table>
-      <p style="font-size:12.5px;color:var(--muted);margin:0 0 16px">
-        * 후기 페이백(블로그+릴스) 참여 시 인당 3만 원 할인 적용 기준입니다.
-      </p>
-      <a href="http://pf.kakao.com/_mpxhxnn" class="btn-lime" style="display:block;text-align:center">카카오톡으로 이 코스 견적 받기</a>
+      <div class="modal-tabs" id="mTabs">
+        <button class="mtab active" onclick="switchModalTab('detail')">상세페이지 보기</button>
+        <button class="mtab" onclick="switchModalTab('price')">인원별 요금표 (2~8인)</button>
+      </div>
+      <div id="mDetailWrap" class="detail-stack"></div>
+      <div id="mPriceWrap" style="display:none">
+        <table class="ptable" id="mTable"></table>
+        <p style="font-size:12.5px;color:var(--muted);margin:0 0 16px">
+          * 후기 페이백(블로그+릴스) 참여 시 인당 3만 원 할인 적용 기준입니다.
+        </p>
+      </div>
+      <a href="http://pf.kakao.com/_mpxhxnn" class="btn-lime" style="display:block;text-align:center;margin-top:16px">카카오톡으로 이 코스 견적 받기</a>
     </div>
   </div>
 
@@ -774,10 +815,11 @@
 
     const TOURS = [
       {
-        cat: "gobi", badge: "여름 · 6박 7일", img: "assets/gobi.jpg",
+        cat: "gobi", badge: "여름 · 6박 7일 · 상세페이지", img: "assets/gobi.jpg",
         title: "고비사막 6박 7일 시그니처",
         route: "차강소브라가 · 욜링암 · 홍고린엘스 · 바양작 · 바가가즈링촐로 · 테를지",
         price: "1,120,000원~",
+        details: ["assets/details/gobi-1.jpg", "assets/details/gobi-2.jpg", "assets/details/gobi-3.jpg"],
         table: [["2인", "215만원", "212만원"], ["3인", "173만원", "170만원"], ["4인", "147만원", "144만원"], ["5인", "129만원", "126만원"], ["6~8인", "115만원", "112만원"]]
       },
       {
@@ -785,20 +827,23 @@
         title: "고비사막 4박 5일 핵심 압축",
         route: "욜링암 · 홍고린엘스 · 바양작 · 차강소브라가 · 테를지",
         price: "900,000원~",
+        details: [],
         table: [["2인", "193만원", "190만원"], ["3인", "143만원", "140만원"], ["4인", "123만원", "120만원"], ["5인", "103만원", "100만원"], ["6~8인", "93만원", "90만원"]]
       },
       {
-        cat: "khuvsgul", badge: "여름 · 6박 7일", img: "assets/khuvsgul.jpg",
+        cat: "khuvsgul", badge: "여름 · 6박 7일 · 상세페이지", img: "assets/khuvsgul.jpg",
         title: "홉스골 6박 7일 북부 대자연",
         route: "엘승타사르하이 · 볼간 · 홉스골(2박) · 에르데네트 · 테를지",
         price: "1,120,000원~",
+        details: ["assets/details/khuvsgul-1.jpg", "assets/details/khuvsgul-2.jpg", "assets/details/khuvsgul-3.jpg", "assets/details/khuvsgul-4.jpg"],
         table: [["2인", "253만원", "250만원"], ["3인", "184만원", "181만원"], ["4인", "148만원", "145만원"], ["5인", "129만원", "126만원"], ["6~8인", "115만원", "112만원"]]
       },
       {
-        cat: "central", badge: "여름 · 2박 3일", img: "assets/terelj.jpg",
+        cat: "central", badge: "여름 · 2박 3일 · 상세페이지", img: "assets/terelj.jpg",
         title: "중부 · 미니사막 2박 3일 (직장인)",
         route: "엘승타사르하이(미니사막) · 테를지 국립공원 · 울란바토르",
         price: "550,000원~",
+        details: ["assets/details/mini-1.jpg", "assets/details/mini-2.jpg"],
         table: [["2인", "118만원", "115만원"], ["3인", "85만원", "82만원"], ["4인", "68만원", "65만원"], ["5인", "65만원", "62만원"], ["6~8인", "58만원", "55만원"]]
       },
       {
@@ -806,6 +851,7 @@
         title: "겨울 중부 4박 5일 (설원 & 온천)",
         route: "미니사막 · 어기호수 · 쳉헤르 노천온천 · 테를지",
         price: "840,000원~",
+        details: [],
         table: [["2인", "153만원", "150만원"], ["4인", "108만원", "105만원"], ["6인", "95만원", "92만원"], ["8인", "87만원", "84만원"]]
       }
     ];
@@ -837,6 +883,14 @@
       renderTours(cat);
     }
 
+    function switchModalTab(mode) {
+      const btns = document.querySelectorAll('.mtab');
+      btns[0].classList.toggle('active', mode === 'detail');
+      btns[1].classList.toggle('active', mode === 'price');
+      document.getElementById('mDetailWrap').style.display = mode === 'detail' ? 'flex' : 'none';
+      document.getElementById('mPriceWrap').style.display = mode === 'price' ? 'block' : 'none';
+    }
+
     function openModal(idx) {
       const t = TOURS[idx];
       document.getElementById('mTitle').textContent = t.title;
@@ -844,6 +898,17 @@
       document.getElementById('mTable').innerHTML =
         '<tr><th>인원</th><th>1인 정상가</th><th>페이백 적용가</th></tr>' +
         t.table.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td><strong>${r[2]}</strong></td></tr>`).join('');
+      const dw = document.getElementById('mDetailWrap');
+      const tabs = document.getElementById('mTabs');
+      if (t.details && t.details.length) {
+        dw.innerHTML = t.details.map((src, i) => `<img src="${src}" alt="${t.title} 상세 ${i+1}" loading="lazy" />`).join('');
+        tabs.style.display = 'flex';
+        switchModalTab('detail');
+      } else {
+        dw.innerHTML = '';
+        tabs.style.display = 'none';
+        switchModalTab('price');
+      }
       document.getElementById('modalBg').classList.add('open');
     }
     function closeModal() {
