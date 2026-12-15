@@ -154,48 +154,30 @@
     }
     .drawer-nav a:hover { color: var(--lime); }
 
-    /* Binocular Hero (Keyescape signature) */
+    /* Full-bleed Scenic Hero */
     .hero {
-      min-height: 100vh;
+      min-height: 92vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 130px 20px 60px;
+      padding: 130px 20px 70px;
       position: relative;
       text-align: center;
+      background: #0a0a0b url('assets/gobi.jpg') center/cover no-repeat;
     }
-
-    .binocular-wrap {
-      position: relative;
-      width: min(680px, 92vw);
-      height: min(370px, 54vw);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .lens-bg {
+    .hero::before {
+      content: "";
       position: absolute;
       inset: 0;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      pointer-events: none;
+      background: linear-gradient(180deg, rgba(10, 10, 11, 0.56) 0%, rgba(10, 10, 11, 0.25) 48%, rgba(10, 10, 11, 0.85) 100%);
     }
 
-    .lens {
-      width: 56%;
-      aspect-ratio: 1 / 1;
-      border-radius: 50%;
-      background-image: url('assets/gobi.jpg');
-      background-size: 190% auto;
-      background-position: center;
-      filter: brightness(0.86) contrast(1.06);
-      box-shadow: inset 0 0 42px 24px #0a0a0b;
+    .hero-inner {
+      position: relative;
+      z-index: 3;
+      max-width: 720px;
     }
-    .lens.left { transform: translateX(9%); background-position: 32% 45%; }
-    .lens.right { transform: translateX(-9%); background-position: 68% 45%; }
 
     .hero-word {
       position: relative;
@@ -633,18 +615,12 @@
   </div>
 
   <section class="hero">
-    <div class="binocular-wrap">
-      <div class="lens-bg">
-        <div class="lens left"></div>
-        <div class="lens right"></div>
-      </div>
-      <div>
-        <h1 class="hero-word">it's huni!</h1>
-        <div class="hero-underline"></div>
-        <div class="hero-subline">내 취향대로, 나만의 몽골 🇲🇳</div>
-      </div>
+    <div class="hero-inner">
+      <h1 class="hero-word">it's huni!</h1>
+      <div class="hero-underline"></div>
+      <div class="hero-subline">내 취향대로, 나만의 몽골 🇲🇳</div>
     </div>
-    <a href="#about" class="scroll-cue">SCROLL DOWN<span>↓</span></a>
+    <a href="#about" class="scroll-cue" style="z-index:3">SCROLL DOWN<span>↓</span></a>
   </section>
 
   <section class="sec sec-border manifesto" id="about">
